@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AMI MAKEUP • VIBE CHECK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-light: #ffeef4;
+            --rose-quartz: #f48fb1;
+            --rose-deep: #c2185b;
+            --vanilla-cream: #fffaf5;
+            --champagne: #d4af37;
+            --cocoa: #3b232a;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: linear-gradient(145deg, #ffeef4 0%, #fffaf5 50%, #fdf2e9 100%);
+            color: var(--cocoa);
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-luxury {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Glassmorphism Rose & Champagne Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 12px 32px rgba(194, 24, 91, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border-radius: 26px;
+        }
+
+        .champagne-border {
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #b8860b 0%, #e6c25b 50%, #9c6b00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .rose-btn {
+            background: linear-gradient(135deg, #ff7597 0%, #d81b60 100%);
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.28);
+            transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .rose-btn:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        .rose-btn:disabled {
+            opacity: 0.45;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* Package Tile */
+        .pkg-tile {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1.5px solid rgba(244, 143, 177, 0.35);
+            border-radius: 20px;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .pkg-tile:hover {
+            transform: translateY(-2px);
+            border-color: #f06292;
+        }
+
+        .pkg-tile.active {
+            background: linear-gradient(160deg, #fff0f6 0%, #ffe3ee 100%);
+            border: 2px solid #d81b60;
+            box-shadow: 0 8px 18px rgba(216, 27, 96, 0.16);
+            transform: scale(1.02);
+        }
+
+        /* Animations */
+        @keyframes floatSparkle {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.85; }
+            50% { transform: translateY(-6px) scale(1.1); opacity: 1; }
+        }
+
+        @keyframes popScale {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes burstUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-130px) scale(1.4) rotate(20deg); opacity: 0; }
+        }
+
+        .animate-float { animation: floatSparkle 3s ease-in-out infinite; }
+        .animate-pop { animation: popScale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 24px;
+            animation: burstUp 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative">
+
+    <!-- Ambient Soft Glow Orbs -->
+    <div class="fixed -top-20 -left-20 w-72 h-72 bg-pink-200/40 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="fixed bottom-0 -right-20 w-80 h-80 bg-amber-100/50 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- MINIMAL HEADER -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/60 border-b border-pink-100 px-4 py-2.5">
+        <div class="max-w-2xl mx-auto flex items-center justify-between">
+            <div onclick="goHome()" class="flex items-center gap-2.5 cursor-pointer">
+                <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#ff85a1] to-[#d4af37] flex items-center justify-center text-white text-lg shadow-sm">
+                    💄
+                </div>
+                <div>
+                    <div class="font-luxury font-bold text-lg gold-gradient-text leading-none">Ami Makeup</div>
+                    <div class="text-[10px] font-bold tracking-widest text-[#c2185b] uppercase">Vibe Check ✨</div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div class="flex items-center bg-pink-50/90 border border-pink-200 rounded-full p-0.5">
+                    <button id="tabServiceBtn" onclick="switchMode('service')" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-gradient-to-r from-[#ff7597] to-[#d81b60] text-white shadow-2xs transition">
+                        💄 Dịch Vụ
+                    </button>
+                    <button id="tabCourseBtn" onclick="switchMode('course')" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full text-[#c2185b] hover:bg-pink-100/70 transition">
+                        🌸 Học 1:1
+                    </button>
+                </div>
+                <button onclick="togglePriceModal(true)" class="bg-white/90 hover:bg-pink-50 text-[#c2185b] border border-pink-200 font-bold text-xs px-3 py-1.5 rounded-full shadow-xs transition">
+                    📋 Bảng Giá
+                </button>
+                <button id="soundBtn" onclick="toggleSound()" class="bg-white/90 hover:bg-pink-50 border border-pink-200 w-8 h-8 rounded-full flex items-center justify-center text-sm shadow-xs">
+                    🔊
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-2xl w-full mx-auto px-3.5 py-4 flex flex-col justify-center z-10">
+
+        <!-- ==================== 0. 1:1 MAKEUP COURSE SCREEN ==================== -->
+        <section id="screenCourse" class="hidden space-y-3 animate-pop">
+            <div class="glass-card champagne-border p-4 sm:p-5 space-y-3.5">
+                <div class="text-center space-y-1.5">
+                    <div class="inline-flex items-center gap-1.5 bg-pink-100/90 text-[#c2185b] text-[11px] font-extrabold px-3 py-1 rounded-full">
+                        <span>AMI DẠY MAKEUP 1:1 🌸 • Kèm riêng 1-1 • Tư vấn mỹ phẩm</span>
+                    </div>
+                    <div class="text-xs font-extrabold gold-gradient-text tracking-wide">
+                        ⚡ AMI, AM HIỂU NÉT RIỀNG BẠN!
+                    </div>
+                </div>
+
+                <!-- 2 Visual 1:1 Course Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div id="courseCard-1" onclick="selectCourse(1)" class="pkg-tile p-3.5 cursor-pointer flex flex-col justify-between gap-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="text-[11px] font-extrabold text-[#c2185b]">Gói 1 • 5 buổi</div>
+                                <div class="font-luxury font-bold text-xl text-[#3b232a]">1.490K</div>
+                            </div>
+                            <span class="text-xl bg-pink-50 border border-pink-200 w-9 h-9 rounded-2xl flex items-center justify-center">💄</span>
+                        </div>
+                        <div class="space-y-1 text-[11px] font-semibold text-[#3b232a]">
+                            <div>💄 1-2 layout makeup & tóc</div>
+                            <div class="text-[#6d4c55]">🎒 Tự trang bị dụng cụ</div>
+                        </div>
+                    </div>
+
+                    <div id="courseCard-2" onclick="selectCourse(2)" class="pkg-tile p-3.5 cursor-pointer flex flex-col justify-between gap-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="text-[11px] font-extrabold text-[#b8860b]">Gói 2 • 5 buổi</div>
+                                <div class="font-luxury font-bold text-xl text-[#3b232a]">2.900K</div>
+                            </div>
+                            <span class="text-xl bg-amber-50 border border-amber-200 w-9 h-9 rounded-2xl flex items-center justify-center">✨</span>
+                        </div>
+                        <div class="space-y-1 text-[11px] font-semibold text-[#3b232a]">
+                            <div>✨ 2-3 layout makeup & tóc</div>
+                            <div class="text-[#c2185b] font-bold">🎨 Test Personal Color + 🎁 Tặng bộ cọ</div>
+                            <div class="text-[#9c6b00] font-bold">🛠️ Hỗ trợ dụng cụ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1:1 Registration Slip -->
+                <div class="bg-white/90 border border-dashed border-amber-300 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-[#c2185b]">
+                        <span>💌 Phiếu Đăng Ký Học 1:1</span>
+                        <span id="courseSlipCode" class="font-mono text-[#3b232a] bg-pink-100 px-2 py-0.5 rounded-full">AMI1ON1-2900</span>
+                    </div>
+                    <div id="courseSlipSummary" class="text-xs font-bold text-[#3b232a] leading-snug">
+                        Gói 2 • 5 buổi • 2.900K — ✨ 2-3 layout • 🎨 Personal Color + 🎁 Bộ cọ • 🛠️ Hỗ trợ dụng cụ
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <button onclick="copyCourseInfo()" class="bg-white hover:bg-pink-50 text-[#c2185b] border border-pink-200 font-bold text-xs py-2.5 px-3 rounded-2xl shadow-2xs transition">
+                            📋 Copy Gói & SĐT
+                        </button>
+                        <a href="tel:0846884788" class="rose-btn text-white font-bold text-xs py-2.5 px-3 rounded-2xl flex items-center justify-center gap-1">
+                            <span>📞</span> <span>08 4688 4788</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 1. LOBBY SCREEN ==================== -->
+        <section id="screenHome" class="animate-pop">
+            <div class="glass-card champagne-border p-6 sm:p-8 text-center relative overflow-hidden">
+                <span class="absolute top-4 left-5 text-xl animate-float">🌸</span>
+                <span class="absolute top-5 right-6 text-xl animate-float" style="animation-delay: 0.8s;">✨</span>
+
+                <div class="inline-flex items-center gap-1.5 bg-pink-100/80 text-[#c2185b] text-[11px] font-bold px-3.5 py-1 rounded-full mb-3">
+                    <span>👑</span> <span>AMI MAKEUP ARTIST</span>
+                </div>
+
+                <h1 class="font-luxury text-3xl sm:text-4xl font-bold text-[#3b232a] mb-2">
+                    Vibe Check <span class="text-[#d81b60]">&</span> Chốt Deal
+                </h1>
+                <p class="text-xs sm:text-sm text-[#6d4c55] font-medium mb-5">
+                    Bắt chuẩn gu khách Gen Z • Áp deal nhóm siêu hời ✨
+                </p>
+
+                <!-- 3 Golden Commitments Stickers -->
+                <div class="flex flex-wrap justify-center gap-2 mb-5">
+                    <span class="bg-white/90 border border-amber-200 text-[#7a5901] text-[11px] font-bold px-3 py-1 rounded-full shadow-2xs">⏰ Đúng giờ</span>
+                    <span class="bg-white/90 border border-pink-200 text-[#c2185b] text-[11px] font-bold px-3 py-1 rounded-full shadow-2xs">🚫 Ko phí ẩn</span>
+                    <span class="bg-white/90 border border-amber-200 text-[#7a5901] text-[11px] font-bold px-3 py-1 rounded-full shadow-2xs">💄 Mỹ phẩm chính hãng</span>
+                </div>
+
+                <!-- Group Promo Sticker -->
+                <div class="bg-gradient-to-r from-[#fff0f6] via-[#ffe4ec] to-[#fff5e6] border border-pink-200 rounded-2xl p-3 mb-6 max-w-sm mx-auto">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#c2185b] mb-1">🎁 Ưu đãi Book Nhóm</div>
+                    <div class="flex justify-center gap-3 text-xs font-bold text-[#3b232a]">
+                        <span class="bg-white px-2.5 py-1 rounded-xl shadow-2xs">👯‍♀️ 2 bạn <b class="text-[#d81b60]">-10%</b></span>
+                        <span class="bg-white px-2.5 py-1 rounded-xl shadow-2xs">💃 3+ bạn <b class="text-[#d81b60]">-15%</b></span>
+                    </div>
+                </div>
+
+                <button onclick="startGame()" class="rose-btn w-full max-w-xs text-white font-bold text-base py-3.5 px-6 rounded-2xl mx-auto flex items-center justify-center gap-2">
+                    <span>BẮT ĐẦU CHƠI</span>
+                    <span>✨</span>
+                </button>
+
+                <div class="mt-4 text-[11px] font-semibold text-[#8c6872]">
+                    📞 Hotline: <a href="tel:0846884788" class="text-[#c2185b] font-bold">08.4688.4788</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. GAMEPLAY SCREEN ==================== -->
+        <section id="screenGame" class="hidden space-y-3">
+
+            <!-- Compact Top Progress -->
+            <div class="glass-card px-4 py-2.5 flex items-center justify-between gap-3">
+                <span id="roundPill" class="bg-[#3b232a] text-white text-xs font-bold px-3 py-1 rounded-full">
+                    Khách 1/5
+                </span>
+
+                <div class="flex-1 max-w-[160px]">
+                    <div class="h-2 bg-pink-100 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-[#ff7597] to-[#d4af37] transition-all duration-300" style="width: 20%;"></div>
+                    </div>
+                </div>
+
+                <div class="text-xs font-extrabold text-[#b8860b]">
+                    💎 <span id="scoreDisplay">0</span> đ
+                </div>
+            </div>
+
+            <!-- Customer Card (Ultra Concise) -->
+            <div id="customerBox" class="glass-card champagne-border p-4 animate-pop">
+                <div class="flex items-center gap-3.5">
+                    <div id="custAvatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-100 to-amber-50 border border-pink-200 flex items-center justify-center text-3xl shrink-0 shadow-xs">
+                        🧚‍♀️
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-1 mb-1">
+                            <span id="custName" class="font-bold text-sm text-[#c2185b] truncate">Bé Na</span>
+                            <span id="custGroupBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-pink-100 text-[#c2185b]">
+                                👤 1 bạn
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-[#3b232a] leading-snug mb-2">
+                            “<span id="custQuote">Đi cafe Đà Lạt, thích tự nhiên, đi 1 mình</span>”
+                        </p>
+                        <!-- Visual Icon Badges -->
+                        <div id="custBadges" class="flex flex-wrap gap-1.5">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1: 6 Visual Package Tiles -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="pkgGrid">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Step 2: Group Discount + 1-Tap Seal Deal -->
+            <div class="glass-card p-3.5 space-y-2.5">
+                <div class="grid grid-cols-3 gap-2" id="groupBtns">
+                    <button type="button" onclick="setGroup(0)" data-disc="0" class="grp-btn py-2 px-1 rounded-xl border border-pink-200 bg-white text-xs font-bold transition">
+                        👤 1 Bạn <span class="block text-[10px] text-gray-400">0%</span>
+                    </button>
+                    <button type="button" onclick="setGroup(10)" data-disc="10" class="grp-btn py-2 px-1 rounded-xl border border-pink-200 bg-white text-xs font-bold transition">
+                        👯‍♀️ 2 Bạn <span class="block text-[10px] text-[#d81b60]">-10%</span>
+                    </button>
+                    <button type="button" onclick="setGroup(15)" data-disc="15" class="grp-btn py-2 px-1 rounded-xl border border-pink-200 bg-white text-xs font-bold transition">
+                        💃 3+ Bạn <span class="block text-[10px] text-[#b8860b]">-15%</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 pt-1">
+                    <div>
+                        <div class="text-[10px] font-bold text-gray-400 uppercase">Tạm tính</div>
+                        <div id="livePrice" class="text-lg font-extrabold text-[#c2185b]">0K</div>
+                    </div>
+                    <button id="dealBtn" onclick="confirmDeal()" disabled class="rose-btn flex-1 text-white font-bold text-sm py-3 px-4 rounded-2xl">
+                        CHỐT DEAL ✨
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ==================== 3. RECEIPT RESULT SCREEN ==================== -->
+        <section id="screenResult" class="hidden animate-pop">
+            <div class="glass-card champagne-border p-6 max-w-md mx-auto text-center space-y-4">
+                <div class="text-4xl">👑</div>
+                <div>
+                    <h2 id="rankTitle" class="font-luxury text-2xl font-bold text-[#c2185b]">SLAY QUEEN AMI</h2>
+                    <p class="text-xs text-[#6d4c55] font-semibold mt-0.5">Biên lai xinh đẹp • Ami Makeup Artist</p>
+                </div>
+
+                <!-- Clean Receipt Box -->
+                <div class="bg-white/90 border border-dashed border-amber-300 rounded-2xl p-4 space-y-2 text-xs">
+                    <div class="flex justify-between font-bold">
+                        <span class="text-gray-500">Chuẩn gu khách:</span>
+                        <span id="resAccuracy" class="text-[#c2185b]">5/5 khách</span>
+                    </div>
+                    <div class="flex justify-between font-bold">
+                        <span class="text-gray-500">Tổng điểm:</span>
+                        <span id="resScore" class="text-[#b8860b] text-sm">500 điểm</span>
+                    </div>
+
+                    <div class="border-t border-dashed border-pink-200 pt-2.5 mt-2">
+                        <div class="text-[10px] font-bold text-gray-400 uppercase">Mã Check-in Tư Vấn</div>
+                        <div id="voucherCode" class="font-mono font-extrabold text-base text-[#3b232a] tracking-wider my-0.5">AMI-2026</div>
+                        <div class="text-[11px] text-[#c2185b] font-semibold">Chụp màn hình gửi Ami để nhận ưu đãi nhóm tới 15% ✨</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="copyHotline()" class="bg-white hover:bg-pink-50 text-[#c2185b] border border-pink-200 font-bold text-xs py-3 px-3 rounded-2xl shadow-2xs">
+                        📋 Copy SĐT Đặt Lịch
+                    </button>
+                    <a href="tel:0846884788" class="rose-btn text-white font-bold text-xs py-3 px-3 rounded-2xl flex items-center justify-center gap-1">
+                        <span>📞</span> <span>08.4688.4788</span>
+                    </a>
+                </div>
+
+                <button onclick="startGame()" class="text-xs font-bold text-[#8c6872] hover:text-[#c2185b] pt-1">
+                    🔄 Chơi lại lượt mới
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- INSTANT FEEDBACK MODAL (1-LINE CONCISE) -->
+    <div id="feedbackModal" class="hidden fixed inset-0 z-50 bg-black/35 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="glass-card bg-white/95 max-w-xs w-full p-5 text-center animate-pop space-y-3">
+            <div id="fbIcon" class="text-5xl">💖</div>
+            <h3 id="fbHeading" class="font-bold text-lg text-[#c2185b]">Slay quá Ami ơi!</h3>
+            <p id="fbSub" class="text-xs font-semibold text-[#3b232a] leading-relaxed">
+                Chuẩn gói & đúng mã nhóm!
+            </p>
+            <button onclick="nextRound()" class="rose-btn w-full text-white font-bold text-xs py-3 rounded-xl">
+                TIẾP TỤC ➡️
+            </button>
+        </div>
+    </div>
+
+    <!-- MINI ICON PRICE TABLE MODAL -->
+    <div id="priceModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-3">
+        <div class="glass-card bg-[#fffaf5]/95 max-w-lg w-full max-h-[85vh] flex flex-col animate-pop">
+            <div class="px-4 py-3 border-b border-pink-100 flex items-center justify-between">
+                <span class="font-luxury font-bold text-base text-[#c2185b]">✨ Bảng Giá Ami Makeup</span>
+                <button onclick="togglePriceModal(false)" class="w-7 h-7 rounded-full bg-pink-100 text-[#c2185b] font-bold text-xs">✕</button>
+            </div>
+            <div class="p-3 overflow-y-auto space-y-2 text-xs" id="miniPriceList">
+                <!-- Populated via JS -->
+            </div>
+            <div class="px-4 py-2.5 bg-pink-50/90 rounded-b-[24px] text-center text-[11px] font-bold text-[#c2185b]">
+                👯‍♀️ 2 bạn -10% • 💃 3+ bạn -15% • Học 1:1 từ 1.490K • 📞 08 4688 4788
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#3b232a] text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg">
+        Đã sao chép thông tin & SĐT 08 4688 4788!
+    </div>
+
+    <script>
+        // ==================== 1. CORE DATA (CONCISE & VISUAL) ====================
+        const PACKAGES = [
+            { id: 'natural', name: 'NATURAL', icon: '🍃', price: 198, priceText: '198K', time: '~40\'', style: 'Nền mỏng nhẹ', hair: '❌ Tóc', gear: 'Tầm trung' },
+            { id: 'thanhlich', name: 'THANH LỊCH', icon: '🌸', price: 288, priceText: '288K', time: '~1h', style: 'Đa tone, che KĐ', hair: '🎀 Tóc đơn giản (ko búi)', gear: 'Tầm trung' },
+            { id: 'sangtrong1', name: 'SANG TRỌNG 1', icon: '💃', price: 369, priceText: '369K', time: '~1h15\'', style: 'Sắc nét', hair: '👑 Tóc chỉn chu (có búi)', gear: 'Tầm trung' },
+            { id: 'sangtrong2', name: 'SANG TRỌNG 2', icon: '🔥', price: 369, priceText: '369K', time: '~1h', style: 'Đậm nét', hair: '❌ Tóc', gear: '✨ High-End' },
+            { id: 'caocap', name: 'CAO CẤP', icon: '👑', price: 568, priceText: '568K', time: '~1h30\'', style: 'Tạo khối, bắt sáng', hair: '💫 Tóc tinh tế', gear: '✨ High-End' },
+            { id: 'diamond', name: 'DIAMOND', icon: '💎', price: 888, priceText: '888K+', time: '~2h', style: 'Signature theo concept', hair: '💎 Tóc thiết kế riêng', gear: '✨ High-End' }
+        ];
+
+        const COURSES = [
+            {
+                id: 1,
+                title: 'Gói 1 • 5 buổi • 1.490K',
+                code: 'AMI1ON1-1490',
+                shortText: 'Gói 1 • 5 buổi • 1.490K — 💄 1-2 layout makeup & tóc • 🎒 Tự trang bị dụng cụ',
+                copyText: 'Đăng ký Học Makeup 1:1 - Gói 1 (5 buổi - 1.490K | 1-2 layout makeup & tóc | Tự trang bị dụng cụ) - Hotline: 08 4688 4788'
+            },
+            {
+                id: 2,
+                title: 'Gói 2 • 5 buổi • 2.900K',
+                code: 'AMI1ON1-2900',
+                shortText: 'Gói 2 • 5 buổi • 2.900K — ✨ 2-3 layout • 🎨 Personal Color + 🎁 Bộ cọ • 🛠️ Hỗ trợ dụng cụ',
+                copyText: 'Đăng ký Học Makeup 1:1 - Gói 2 (5 buổi - 2.900K | 2-3 layout | Test Personal Color + Tặng bộ cọ | Hỗ trợ dụng cụ) - Hotline: 08 4688 4788'
+            }
+        ];
+
+        const CUSTOMERS = [
+            {
+                name: 'Bé Na', avatar: '🧚‍♀️', group: 1, disc: 0, pkg: 'natural',
+                quote: 'Đi cafe Đà Lạt, thích nền mỏng nhẹ tự nhiên, đi 1 mình.',
+                badges: ['👤 1 bạn', '❌ Tóc', '🍃 Mỏng nhẹ'],
+                hint: 'Khách thích nền mỏng nhẹ, không làm tóc → Gói NATURAL (198K)!'
+            },
+            {
+                name: 'Team Kỷ Yếu', avatar: '👯‍♀️', group: 3, disc: 15, pkg: 'thanhlich',
+                quote: 'Nhóm 3 đứa chụp kỷ yếu, che khuyết điểm + tóc đơn giản ko búi.',
+                badges: ['💃 3 bạn', '🎀 Tóc đơn giản', '🌸 Đa tone'],
+                hint: 'Tóc đơn giản (ko búi) + nhóm 3 bạn (-15%) → THANH LỊCH (288K)!'
+            },
+            {
+                name: 'Chị Đẹp Đi Tiệc', avatar: '💅', group: 2, disc: 10, pkg: 'sangtrong1',
+                quote: 'Ăn cưới NYC cần sắc nét + có búi tóc, đi 2 đứa.',
+                badges: ['👯‍♀️ 2 bạn', '👑 Có búi tóc', '💃 Sắc nét'],
+                hint: 'Sắc nét + có búi tóc + nhóm 2 bạn (-10%) → SANG TRỌNG 1 (369K)!'
+            },
+            {
+                name: 'Team Đu Concert', avatar: '🎤', group: 3, disc: 15, pkg: 'sangtrong2',
+                quote: 'Đu concert cần đậm nét, đồ High-End, ko làm tóc, nhóm 3 đứa.',
+                badges: ['💃 3 bạn', '❌ Tóc', '✨ High-End'],
+                hint: 'Đậm nét + High-End + ko tóc + nhóm 3 (-15%) → SANG TRỌNG 2 (369K)!'
+            },
+            {
+                name: 'Nàng Thơ Gala', avatar: '👸', group: 2, disc: 10, pkg: 'caocap',
+                quote: 'Dự tiệc tối cần tạo khối bắt sáng, tóc tinh tế, đồ High-End.',
+                badges: ['👯‍♀️ 2 bạn', '💫 Tóc tinh tế', '✨ High-End'],
+                hint: 'Tạo khối bắt sáng + High-End + nhóm 2 (-10%) → CAO CẤP (568K)!'
+            },
+            {
+                name: 'Cô Chủ Nhỏ VIP', avatar: '💎', group: 1, disc: 0, pkg: 'diamond',
+                quote: 'Chụp concept sinh nhật riêng, thiết kế makeup & tóc độc bản.',
+                badges: ['👤 1 bạn', '💎 Tóc thiết kế', '✨ Signature'],
+                hint: 'Thiết kế riêng theo concept → Gói DIAMOND (888K+)!'
+            }
+        ];
+
+        // ==================== 2. STATE & AUDIO ====================
+        let state = {
+            queue: [], idx: 0, selPkg: null, selDisc: 0,
+            score: 0, correct: 0, sound: true, mode: 'service', selCourse: 2
+        };
+
+        let audioCtx = null;
+        function beep(freq, dur = 0.1, delay = 0) {
+            if (!state.sound) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const o = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                g.gain.setValueAtTime(0.1, audioCtx.currentTime + delay);
+                g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+                o.connect(g); g.connect(audioCtx.destination);
+                o.start(audioCtx.currentTime + delay);
+                o.stop(audioCtx.currentTime + delay + dur);
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            state.sound = !state.sound;
+            document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+        }
+
+        function burstSparkles() {
+            const icons = ['💖', '✨', '🌸', '💄', '👑'];
+            for (let i = 0; i < 9; i++) {
+                const el = document.createElement('div');
+                el.className = 'particle';
+                el.textContent = icons[i % icons.length];
+                el.style.left = (20 + Math.random() * 60) + 'vw';
+                el.style.top = (45 + Math.random() * 25) + 'vh';
+                el.style.animationDelay = (i * 0.06) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1100);
+            }
+        }
+
+        // ==================== 3. RENDER UI ====================
+        function initUI() {
+            // Render 6 Package Cards
+            document.getElementById('pkgGrid').innerHTML = PACKAGES.map(p => `
+                <div onclick="pickPkg('${p.id}')" id="tile-${p.id}" class="pkg-tile p-3 cursor-pointer flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-lg">${p.icon}</span>
+                        <span class="text-xs font-extrabold text-[#c2185b] bg-pink-50 px-2 py-0.5 rounded-lg">${p.priceText}</span>
+                    </div>
+                    <div class="font-extrabold text-xs text-[#3b232a] mb-1.5">${p.name}</div>
+                    <div class="space-y-1 text-[10px] font-semibold text-[#6d4c55]">
+                        <div class="truncate">• ${p.style}</div>
+                        <div class="truncate">• ${p.hair}</div>
+                        <div class="truncate text-[#9c6b00] font-bold">• ${p.gear}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Render Mini Price Table Modal (Services + 1:1 Courses)
+            const courseRows = COURSES.map(c => `
+                <div class="bg-amber-50/70 rounded-2xl p-2.5 border border-amber-200 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-bold text-xs text-[#9c6b00]">🌸 ${c.title}</div>
+                        <div class="text-[11px] text-[#3b232a] mt-0.5">${c.shortText.split('—')[1] || ''}</div>
+                    </div>
+                    <span class="text-[10px] font-extrabold bg-white text-[#c2185b] px-2 py-1 rounded-xl shrink-0">1:1</span>
+                </div>
+            `).join('');
+
+            document.getElementById('miniPriceList').innerHTML = PACKAGES.map(p => `
+                <div class="bg-white rounded-2xl p-2.5 border border-pink-100 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-bold text-xs text-[#c2185b]">${p.icon} ${p.name} <span class="text-gray-400 font-normal">(${p.time})</span></div>
+                        <div class="text-[11px] text-[#3b232a] mt-0.5">${p.style} • ${p.hair} • <b>${p.gear}</b></div>
+                    </div>
+                    <div class="font-extrabold text-sm text-[#b8860b] shrink-0">${p.priceText}</div>
+                </div>
+            `).join('') + courseRows;
+
+            selectCourse(state.selCourse, false);
+        }
+
+        function switchMode(mode) {
+            beep(580, 0.07);
+            state.mode = mode;
+            const serviceBtn = document.getElementById('tabServiceBtn');
+            const courseBtn = document.getElementById('tabCourseBtn');
+            const activeCls = 'text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-gradient-to-r from-[#ff7597] to-[#d81b60] text-white shadow-2xs transition';
+            const idleCls = 'text-[11px] font-extrabold px-2.5 py-1 rounded-full text-[#c2185b] hover:bg-pink-100/70 transition';
+
+            if (mode === 'course') {
+                serviceBtn.className = idleCls;
+                courseBtn.className = activeCls;
+                document.getElementById('screenCourse').classList.remove('hidden');
+                document.getElementById('screenHome').classList.add('hidden');
+                document.getElementById('screenGame').classList.add('hidden');
+                document.getElementById('screenResult').classList.add('hidden');
+            } else {
+                serviceBtn.className = activeCls;
+                courseBtn.className = idleCls;
+                document.getElementById('screenCourse').classList.add('hidden');
+                if (document.getElementById('screenGame').dataset.active === 'true') {
+                    document.getElementById('screenGame').classList.remove('hidden');
+                } else {
+                    document.getElementById('screenHome').classList.remove('hidden');
+                }
+            }
+        }
+
+        function selectCourse(id, playSound = true) {
+            if (playSound) beep(640, 0.07);
+            state.selCourse = id;
+            [1, 2].forEach(num => {
+                const card = document.getElementById(`courseCard-${num}`);
+                if (card) card.classList.toggle('active', num === id);
+            });
+            const found = COURSES.find(c => c.id === id) || COURSES[1];
+            document.getElementById('courseSlipCode').textContent = found.code;
+            document.getElementById('courseSlipSummary').textContent = found.shortText;
+        }
+
+        function copyCourseInfo() {
+            const found = COURSES.find(c => c.id === state.selCourse) || COURSES[1];
+            copyTextWithToast(found.copyText);
+        }
+
+        function goHome() {
+            beep(520, 0.08);
+            state.mode = 'service';
+            document.getElementById('screenCourse').classList.add('hidden');
+            document.getElementById('screenGame').dataset.active = 'false';
+            document.getElementById('screenHome').classList.remove('hidden');
+            document.getElementById('screenGame').classList.add('hidden');
+            document.getElementById('screenResult').classList.add('hidden');
+            switchMode('service');
+        }
+
+        function startGame() {
+            beep(600, 0.1);
+            state.queue = [...CUSTOMERS].sort(() => Math.random() - 0.5).slice(0, 5);
+            state.idx = 0;
+            state.score = 0;
+            state.correct = 0;
+
+            document.getElementById('screenCourse').classList.add('hidden');
+            document.getElementById('screenHome').classList.add('hidden');
+            document.getElementById('screenResult').classList.add('hidden');
+            const gameEl = document.getElementById('screenGame');
+            gameEl.dataset.active = 'true';
+            gameEl.classList.remove('hidden');
+
+            loadRound();
+        }
+
+        function loadRound() {
+            const c = state.queue[state.idx];
+            state.selPkg = null;
+            state.selDisc = 0;
+
+            document.getElementById('roundPill').textContent = `Khách ${state.idx + 1}/5`;
+            document.getElementById('progressBar').style.width = `${((state.idx + 1) / 5) * 100}%`;
+            document.getElementById('scoreDisplay').textContent = state.score;
+
+            document.getElementById('custAvatar').textContent = c.avatar;
+            document.getElementById('custName').textContent = c.name;
+            document.getElementById('custGroupBadge').textContent = c.group === 1 ? '👤 1 bạn' : `👯‍♀️ ${c.group} bạn`;
+            document.getElementById('custQuote').textContent = c.quote;
+            document.getElementById('custBadges').innerHTML = c.badges.map(b => `
+                <span class="text-[10px] font-bold bg-white/90 border border-pink-200 text-[#c2185b] px-2 py-0.5 rounded-full">${b}</span>
+            `).join('');
+
+            document.querySelectorAll('.pkg-tile').forEach(el => el.classList.remove('active'));
+            setGroup(0, false);
+            updatePrice();
+
+            const box = document.getElementById('customerBox');
+            box.classList.remove('animate-pop');
+            void box.offsetWidth;
+            box.classList.add('animate-pop');
+        }
+
+        function pickPkg(id) {
+            beep(660, 0.07);
+            state.selPkg = id;
+            document.querySelectorAll('.pkg-tile').forEach(el => el.classList.remove('active'));
+            document.getElementById('tile-' + id).classList.add('active');
+            updatePrice();
+        }
+
+        function setGroup(disc, sound = true) {
+            if (sound) beep(580, 0.07);
+            state.selDisc = disc;
+            document.querySelectorAll('.grp-btn').forEach(btn => {
+                const active = Number(btn.dataset.disc) === disc;
+                btn.className = active
+                    ? 'grp-btn py-2 px-1 rounded-xl border-2 border-[#d81b60] bg-pink-50 text-[#c2185b] text-xs font-extrabold transition'
+                    : 'grp-btn py-2 px-1 rounded-xl border border-pink-200 bg-white text-[#3b232a] text-xs font-bold transition';
+            });
+            updatePrice();
+        }
+
+        function updatePrice() {
+            const c = state.queue[state.idx];
+            const p = PACKAGES.find(item => item.id === state.selPkg);
+            const btn = document.getElementById('dealBtn');
+
+            if (!p || !c) {
+                document.getElementById('livePrice').textContent = '0K';
+                btn.disabled = true;
+                return;
+            }
+
+            const total = Math.round(p.price * c.group * (1 - state.selDisc / 100));
+            document.getElementById('livePrice').textContent = `${total.toLocaleString('vi-VN')}K`;
+            btn.disabled = false;
+        }
+
+        function confirmDeal() {
+            const c = state.queue[state.idx];
+            const p = PACKAGES.find(item => item.id === state.selPkg);
+            if (!p) return;
+
+            const okPkg = p.id === c.pkg;
+            const okDisc = state.selDisc === c.disc;
+            const total = Math.round(p.price * c.group * (1 - state.selDisc / 100));
+
+            if (okPkg && okDisc) {
+                beep(659, 0.1, 0); beep(880, 0.2, 0.09);
+                burstSparkles();
+                state.score += 100;
+                state.correct++;
+                document.getElementById('fbIcon').textContent = '💖';
+                document.getElementById('fbHeading').textContent = 'Slay quá Ami ơi!';
+                document.getElementById('fbSub').textContent = `${p.name} • Tổng bill: ${total.toLocaleString('vi-VN')}K ✨`;
+            } else {
+                beep(280, 0.18);
+                document.getElementById('fbIcon').textContent = '🎀';
+                document.getElementById('fbHeading').textContent = 'Suýt chuẩn rồi nè!';
+                document.getElementById('fbSub').textContent = c.hint;
+            }
+
+            document.getElementById('scoreDisplay').textContent = state.score;
+            document.getElementById('feedbackModal').classList.remove('hidden');
+        }
+
+        function nextRound() {
+            beep(560, 0.07);
+            document.getElementById('feedbackModal').classList.add('hidden');
+            state.idx++;
+            if (state.idx >= 5) {
+                finishGame();
+            } else {
+                loadRound();
+            }
+        }
+
+        function finishGame() {
+            beep(523, 0.12, 0); beep(659, 0.12, 0.1); beep(784, 0.25, 0.2);
+            burstSparkles();
+
+            document.getElementById('screenGame').classList.add('hidden');
+            document.getElementById('screenResult').classList.remove('hidden');
+
+            document.getElementById('rankTitle').textContent = state.correct >= 4 ? 'SLAY QUEEN AMI 👑' : 'BESTIE MAKEUP 🌸';
+            document.getElementById('resAccuracy').textContent = `${state.correct}/5 khách`;
+            document.getElementById('resScore').textContent = `${state.score} điểm`;
+            document.getElementById('voucherCode').textContent = `AMI-${Math.floor(1000 + Math.random() * 9000)}`;
+        }
+
+        function togglePriceModal(show) {
+            beep(580, 0.07);
+            document.getElementById('priceModal').classList.toggle('hidden', !show);
+        }
+
+        function copyHotline() {
+            copyTextWithToast('08 4688 4788');
+        }
+
+        function copyTextWithToast(text) {
+            beep(660, 0.08);
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const t = document.getElementById('toast');
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 2000);
+        }
+
+        window.onload = initUI;
+    </script>
+</body>
+</html>
